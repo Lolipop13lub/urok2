@@ -2,7 +2,7 @@ import sqlite3
 
 
 def main():
-    conn = sqlite3.connect("online-shop.db")
+    conn = sqlite3.connect("D:/ProjectsLogika/projekt3/online-shop.db")
     cursor = conn.cursor()
 
     cursor.execute(
@@ -64,4 +64,28 @@ def main():
             )
             conn.commit()
             print("customer created")
+        elif choice == "3":
+            customer_id = input("customer id")
+            product_id = input("product id")
+            quantity = int(input("quantity"))
+            order_date = input("order date")
+
+            cursor.execute("INSERT INTO orders (customer_id, product_id, quantity, order_date) VALUES (?, ?, ?, ?)",
+                           (customer_id, product_id, quantity, order_date))
+            conn.commit()
+        elif choice == "4":
+            cursor.execute("""
+            SELECT SUM(orders.quantity * products.price)
+            FROM orders
+                INNER JOIN products ON
+                orders.prodoct_id = products.products_id""")
+            total = cursor.fetchone()[0]
+            print(f"sell sum: {total}")
+        elif choice == "5":
+            cursor.execute(""
+                           "SELECT customers.first_name, customers,last_name, ")
+        elif choice == "0":
+            break
         conn.close()
+
+main()
